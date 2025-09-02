@@ -1,60 +1,204 @@
-:root {
-  --bg:#0f172a;
-  --card:#111827;
-  --muted:#9ca3af;
-  --text:#e5e7eb;
-  --accent:#22c55e;
-  --accent-2:#a7f3d0;
-  --ring:#334155;
-}
-* { box-sizing:border-box }
-html,body { height:100% }
-body {
-  margin:0;
-  background:linear-gradient(180deg,var(--bg),#0b1222);
-  color:var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Noto Nastaliq Urdu, Noto Sans Arabic, Arial, sans-serif;
-  line-height:1.8;
-}
-a { color:var(--accent); text-decoration:none }
-a:hover { text-decoration:underline }
+    :root {
+        --bg: #0f172a;
+        --bg-soft: #111827;
+        --card: #111827;
+        --card-soft: #0b1220;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --brand: #22c55e;
+        --accent: #38bdf8;
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  backdrop-filter:saturate(140%) blur(6px);
-  background-color:rgba(15,23,42,.7);
-  border-bottom:1px solid var(--ring);
-}
-.wrap { max-width:1100px; margin:auto; padding:0 1rem }
+        --radius-xl: 18px;
+        --radius-2xl: 24px;
 
-.nav { display:flex; align-items:center; gap:.75rem; padding:1rem 0; flex-wrap:wrap }
-.brand { font-size:1.25rem; font-weight:800 }
-.badge { font-size:.8rem; color:var(--card); background:var(--accent-2); padding:.15rem .55rem; border-radius:999px }
-.spacer { flex:1 }
-.nav a { font-size:.95rem; opacity:.9 }
+        --wrap: 1100px;
 
-.hero { padding:2rem 0 }
-.hero h1 { font-size:2rem; margin:.25rem 0 }
-.subtitle { color:var(--muted) }
+        --step-0: clamp(14px, 1.8vw, 16px);
+        --step-1: clamp(18px, 2.2vw, 22px);
+        --step-2: clamp(22px, 2.6vw, 28px);
+        --step-3: clamp(28px, 3.2vw, 36px);
+      }
 
-.grid { display:grid; grid-template-columns:280px 1fr; gap:1.25rem }
-@media (max-width:900px){ .grid{grid-template-columns:1fr} .toc{position:static} }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f8fafc;
+          --bg-soft: #f1f5f9;
+          --card: #ffffff;
+          --card-soft: #f8fafc;
+          --text: #0f172a;
+          --muted: #475569;
+          --border: rgba(2, 6, 23, 0.12);
+          --shadow: 0 8px 24px rgba(2, 6, 23, 0.08);
+        }
+      }
 
-.card { background:var(--card); border:1px solid var(--ring); border-radius:14px; padding:1.25rem; box-shadow:0 6px 20px rgba(0,0,0,.25) }
-.toc { position:sticky; top:84px }
-.toc h3 { margin-top:0 }
-.toc ul { margin:0; padding:0; list-style:none }
-.toc li { margin:.35rem 0 }
-.toc a { display:block; padding:.35rem .5rem; border-radius:8px; border:1px dashed transparent }
-.toc a:hover { border-color:var(--ring) }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, "Noto Nastaliq Urdu", "Noto Naskh Arabic", Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: var(--step-0);
+        line-height: 1.8;
+      }
 
-h2 { margin-top:0; font-size:1.35rem }
-.list { margin:.25rem 0 0; padding:0 1rem }
-.list li { margin:.25rem 0 }
+      .wrap {
+        width: min(100% - 24px, var(--wrap));
+        margin-inline: auto;
+      }
+      .spacer {
+        flex: 1;
+      }
 
-.khandan { display:grid; gap:.75rem; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)) }
-.khandan .box { border:1px dashed var(--ring); padding:.75rem; border-radius:10px }
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(10px);
+        background: color-mix(in oklab, var(--bg) 80%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+      header .nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 20px;
+      }
+      .badge {
+        font-size: 12px;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--muted);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+      .links a {
+        text-decoration: none;
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 10px;
+      }
+      .links a:hover {
+        background: var(--card-soft);
+      }
 
-.footer { color:var(--muted); text-align:center; padding:2rem 0 }
+      /* Hero */
+      .hero {
+        padding: 32px 0 20px;
+      }
+      .hero h1 {
+        margin: 12px 0 6px;
+        font-size: var(--step-3);
+      }
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      /* Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 18px;
+      }
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Cards */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-2xl);
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+      .card h2 {
+        margin-top: 0;
+        font-size: var(--step-2);
+      }
+
+      /* Lists */
+      .list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .list li {
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--border);
+      }
+      .list li:last-child {
+        border-bottom: 0;
+      }
+      .list strong {
+        color: var(--accent);
+      }
+
+      /* Sidebar */
+      .toc {
+        position: sticky;
+        top: 80px;
+      }
+      .toc a {
+        display: block;
+        padding: 8px 0;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .toc a:hover {
+        color: var(--accent);
+      }
+
+      /* Family grid */
+      .khandan {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .khandan .box {
+        background: var(--card-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 12px;
+      }
+      @media (max-width: 680px) {
+        .khandan {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Footer */
+      .footer {
+        margin: 26px 0 40px;
+        text-align: center;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+      }
+
+      /* Smooth anchor offset */
+      :target {
+        scroll-margin-top: 90px;
+      }
